@@ -1,0 +1,4 @@
+run_id,stage,status,duration_seconds,version
+RUN-9001,received,open,10,Version 1
+RUN-9002,processing,pending,20,Version 2
+RUN-9003,complete,closed,30,Version 3
