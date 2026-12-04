@@ -29,3 +29,5 @@ Task 2 starts from the Task 1 output (repository `SWYNEX-Set-up-repository-workf
 ## Observations (documented, not "fixed")
 - Stage and status vary independently: RUN-0007, RUN-0015 and RUN-0019 are `complete` but `open`. No rule linking them is supplied, so none is enforced.
 - A3 is an inference from 24 sample rows and is listed as a limitation.
+
+_Reviewed: CI gates set up._
