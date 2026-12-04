@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal case: valid change in a PR into develop,lint + test + data-check all pass and merge is allowed,,,
+T02,Missing input: blank duration_seconds in the working copy,data-check fails and reports MISSING VALUE (not filled in); merge blocked,,,
+T03,Constraint violation: (a) lint violation in code; (b) code that breaks the negative-duration rule,(a) lint gate fails; (b) test gate fails; merge blocked in both PRs,,,
