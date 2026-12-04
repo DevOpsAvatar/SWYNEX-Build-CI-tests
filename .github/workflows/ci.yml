@@ -1,0 +1,57 @@
+name: ci
+
+# Three independent gates. Branch protection requires all three to pass:
+#   lint        - style and static checks on the Python code (ruff)
+#   test        - unit tests on synthetic sample build cases, with a coverage floor (pytest)
+#   data-check  - the supplied input and the working copy pass the validator
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint gate (ruff)
+        run: ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dev dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Test gate (pytest + coverage floor)
+        run: pytest --cov=scripts --cov-report=term-missing --cov-fail-under=80
+
+  data-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate original CSV
+        run: python scripts/validate.py data/original/practice-data.csv
+      - name: Validate original JSON
+        run: python scripts/validate.py data/original/mock-input.json
+      - name: Validate working copy
+        run: python scripts/validate.py data/working/practice-data.working.csv
