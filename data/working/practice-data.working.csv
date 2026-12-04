@@ -1,6 +1,6 @@
 run_id,stage,status,duration_seconds,version
 RUN-0001,processing,pending,41,Version 1
-RUN-0002,shipped,open,6,Version 2
+RUN-0002,shipped,open,,Version 2
 RUN-0003,complete,closed,93,Version 3
 RUN-0004,processing,closed,39,Version 4
 RUN-0005,complete,closed,75,Version 5
