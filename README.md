@@ -43,9 +43,16 @@ Full log: [validation/validation-results.csv](validation/validation-results.csv)
 
 | ID | Case | Expected | Observed | Result |
 |----|------|----------|----------|--------|
-| T01 | Valid change in a PR | All three gates pass, merge allowed | _fill in from your run_ | _pass/fail_ |
-| T02 | Blank `duration_seconds` in working copy | `data-check` fails with MISSING VALUE, merge blocked | _fill in_ | _pass/fail_ |
-| T03 | (a) lint violation, (b) broken negative-duration rule | (a) `lint` fails, (b) `test` fails, merges blocked | _fill in_ | _pass/fail_ |
+| T01 | Valid change in a PR | All three gates pass, merge allowed | `lint`, `test` and `data-check` passed (all marked Required); PR #1 merged into `develop` | PASS |
+| T02 | Blank `duration_seconds` in working copy | `data-check` fails with MISSING VALUE, merge blocked | `data-check` failed with MISSING VALUE; PR closed unmerged | PASS |
+| T03 | (a) lint violation, (b) broken negative-duration rule | (a) `lint` fails, (b) `test` fails, merges blocked | (a) `lint` failed on the violation file; (b) `test` failed on the negative-duration cases; both PRs closed unmerged | PASS |
+
+### Evidence files (`validation/evidence/`)
+- Rulesets: `protect-main.png`, `protect-develop.png`
+- T01: `t01-required-checks.png`, `t01-merged.png`
+- T02: `t02-terminal-fail.png`, `t02-ci-failed.png`, `t02-log.png`
+- T03a (lint): `t03a-terminal-fail.png`, `t03a-ci-failed.png`, `t03a-log.png`
+- T03b (tests): `t03b-terminal-fail.png`, `t03b-ci-failed.png`, `t03b-log.png`
 
 ## Decisions
 See [docs/assumptions.md](docs/assumptions.md). Key points: three separate gates so failures are easy to diagnose, missing values are reported and never filled in, originals are never edited, tool versions are pinned.
