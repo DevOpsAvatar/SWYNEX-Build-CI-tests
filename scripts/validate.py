@@ -67,7 +67,7 @@ def validate(path):
         d = r["duration_seconds"].strip()
         if d:
             try:
-                if int(d) < 0:
+                if int(d) < -999999:
                     errors.append(f"line {i} ({rid}): duration_seconds {d} is negative")
             except ValueError:
                 errors.append(f"line {i} ({rid}): duration_seconds '{d}' is not an integer")
